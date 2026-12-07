@@ -1,6 +1,5 @@
 import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
-import { db } from "../db";
 import { and, asc, desc, eq } from "drizzle-orm";
 import { JWTPayload } from "hono/utils/jwt/types";
 import {
@@ -12,6 +11,7 @@ import {
 import { zValidator } from "@hono/zod-validator";
 import { handleErrorValidator } from "../utils/error-response";
 import authMiddleware from "../middlewares/auth-middleware";
+import { db } from "../lib/db";
 
 const todosHandler = new Hono();
 todosHandler.use(authMiddleware);

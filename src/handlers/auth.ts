@@ -5,11 +5,11 @@ import { env } from "hono/adapter";
 import { deleteCookie, getSignedCookie } from "hono/cookie";
 import { HTTPException } from "hono/http-exception";
 import { sha256 } from "hono/utils/crypto";
-import { db } from "../db";
 import redisClient from "../lib/redis";
 import { loginSchema, registerSchema, usersTable } from "../models/user";
 import { handleErrorValidator } from "../utils/error-response";
 import issueToken from "../utils/issue-token";
+import { db } from "../lib/db";
 
 const authHandler = new Hono();
 
